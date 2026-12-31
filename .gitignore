@@ -1,0 +1,13 @@
+/app
+*.exe
+*.out
+*.o
+*.dSYM/
+logs.txt
+
+.clangd
+.cache/
+.DS_Store
+
+lecture/
+*.m4a

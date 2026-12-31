@@ -1,0 +1,39 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "shell",
+            "label": "C/C++: Build Rased",
+            "command": "g++ -std=c++23 -fdiagnostics-color=always -g main.cpp $(find src -name '*.cpp') -I include -o app",
+            "windows": {
+                "command": "C:/msys64/ucrt64/bin/g++.exe -std=c++23 -fdiagnostics-color=always -g main.cpp (Get-ChildItem src -Recurse -Filter *.cpp | Resolve-Path -Relative) -I include -o app"
+            },
+            "osx": {
+                "command": "/usr/bin/clang++ -std=c++23 -fdiagnostics-color=always -g main.cpp $(find src -name '*.cpp') -I include -o app"
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "type": "shell",
+            "label": "Run Rased",
+            "command": "./app",
+            "windows": {
+                "command": ".\\app.exe"
+            },
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "C/C++: Build Rased",
+            "problemMatcher": []
+        }
+    ]
+}
